@@ -2,15 +2,15 @@ package ru.nsu.berdyugin;
 
 
 /**
- * Одна оценка в зачётной книжке: по какой дисциплине, в каком семестре,
- * каким видом контроля и с каким результатом.
+ * Одна оценка в зачётной книжке.
+ * (По какой дисциплине, в каком семестре, каким видом контроля и с каким результатом).
  */
 
 public class Assessment {
-    private final Course course; // Дисциплина
-    private final int semester; // Номер семестра, начиная с 1
-    private final ControlType controlType; // Вид контроля
-    private final Grade grade; // Результат
+    private final Course course;
+    private final int semester;
+    private final ControlType controlType;
+    private final Grade grade;
 
 
     /**
