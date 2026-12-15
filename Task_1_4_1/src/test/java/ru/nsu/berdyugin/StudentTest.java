@@ -73,11 +73,11 @@ class StudentTest {
 
     @ParameterizedTest
     @CsvSource({
-            "true, GOOD, true",
-            "true, EXCELLENT, true",
-            "true, SATISFACTORY, false",
-            "false, GOOD, false",
-            "false, SATISFACTORY, false"
+        "true, GOOD, true",
+        "true, EXCELLENT, true",
+        "true, SATISFACTORY, false",
+        "false, GOOD, false",
+        "false, SATISFACTORY, false"
     })
     void transferToBudget(boolean paid, Grade secondSessionGrade, boolean expected) {
         Student student = new Student("Иван Иванов", paid,
@@ -98,10 +98,10 @@ class StudentTest {
 
     @ParameterizedTest
     @CsvSource({
-            "false, EXCELLENT, true",
-            "true, EXCELLENT, false",
-            "false, GOOD, false",
-            "true, GOOD, false"
+        "false, EXCELLENT, true",
+        "true, EXCELLENT, false",
+        "false, GOOD, false",
+        "true, GOOD, false"
     })
     void increasedScholarship(boolean paid, Grade grade, boolean expected) {
         Student student = new Student("Мария Петрова", paid,
@@ -113,10 +113,10 @@ class StudentTest {
 
     @ParameterizedTest
     @CsvSource({
-            "true, EXCELLENT, true",
-            "false, EXCELLENT, true",
-            "true, SATISFACTORY, false",
-            "false, SATISFACTORY, false"
+        "true, EXCELLENT, true",
+        "false, EXCELLENT, true",
+        "true, SATISFACTORY, false",
+        "false, SATISFACTORY, false"
     })
     void redDiploma(boolean paid, Grade grade, boolean expected) {
         Student student = new Student("Иван Иванов", paid, createGradeBookWithOneSession(grade));

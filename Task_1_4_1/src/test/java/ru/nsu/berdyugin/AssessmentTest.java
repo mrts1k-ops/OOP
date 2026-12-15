@@ -53,16 +53,16 @@ class AssessmentTest {
 
     @ParameterizedTest
     @CsvSource({
-            "EXAM, PASS",
-            "EXAM, NOT_PASSED",
-            "DIFFERENTIATED_CREDIT, PASS",
-            "DIFFERENTIATED_CREDIT, NOT_PASSED",
-            "CREDIT, EXCELLENT",
-            "CREDIT, GOOD",
-            "CREDIT, SATISFACTORY",
-            "CREDIT, UNSATISFACTORY",
-            "PRACTICE_REPORT, PASS",
-            "FINAL_QUALIFICATION_WORK, PASS"
+        "EXAM, PASS",
+        "EXAM, NOT_PASSED",
+        "DIFFERENTIATED_CREDIT, PASS",
+        "DIFFERENTIATED_CREDIT, NOT_PASSED",
+        "CREDIT, EXCELLENT",
+        "CREDIT, GOOD",
+        "CREDIT, SATISFACTORY",
+        "CREDIT, UNSATISFACTORY",
+        "PRACTICE_REPORT, PASS",
+        "FINAL_QUALIFICATION_WORK, PASS"
     })
     void incompatibleGradeThrows(ControlType type, Grade grade) {
         Course course = new Course("Дисциплина");
@@ -72,12 +72,12 @@ class AssessmentTest {
 
     @ParameterizedTest
     @CsvSource({
-            "CREDIT, PASS",
-            "CREDIT, NOT_PASSED",
-            "TEST, GOOD",
-            "TEST, PASS",
-            "EXAM, EXCELLENT",
-            "FINAL_QUALIFICATION_WORK, GOOD"
+        "CREDIT, PASS",
+        "CREDIT, NOT_PASSED",
+        "TEST, GOOD",
+        "TEST, PASS",
+        "EXAM, EXCELLENT",
+        "FINAL_QUALIFICATION_WORK, GOOD"
     })
     void compatibleGradeIsAccepted(ControlType type, Grade grade) {
         Course course = new Course("Дисциплина");
