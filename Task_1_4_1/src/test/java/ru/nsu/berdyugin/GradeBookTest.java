@@ -245,9 +245,9 @@ class GradeBookTest {
 
     @ParameterizedTest
     @CsvSource({
-            "1, false",
-            "7, false",
-            "8, true"
+        "1, false",
+        "7, false",
+        "8, true"
     })
     void isInLastSemester(int semester, boolean expected) {
         assertEquals(expected, createGradeBook(semester).isInLastSemester());
