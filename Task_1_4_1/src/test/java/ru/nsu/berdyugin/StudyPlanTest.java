@@ -14,14 +14,14 @@ class StudyPlanTest {
 
     @ParameterizedTest
     @CsvSource({
-            "ASSIGNMENT, 15",
-            "TEST, 13",
-            "COLLOQUIUM, 2",
-            "EXAM, 19",
-            "DIFFERENTIATED_CREDIT, 35",
-            "CREDIT, 7",
-            "PRACTICE_REPORT, 3",
-            "FINAL_QUALIFICATION_WORK, 1"
+        "ASSIGNMENT, 15",
+        "TEST, 13",
+        "COLLOQUIUM, 2",
+        "EXAM, 19",
+        "DIFFERENTIATED_CREDIT, 35",
+        "CREDIT, 7",
+        "PRACTICE_REPORT, 3",
+        "FINAL_QUALIFICATION_WORK, 1"
     })
     void fitPlanTotalsMatchTheTable(ControlType type, int total) {
         assertEquals(total, StudyPlan.createFitPlan().getTotalPlanned(type));
@@ -35,16 +35,16 @@ class StudyPlanTest {
 
     @ParameterizedTest
     @CsvSource({
-            "ASSIGNMENT, 1, 2",
-            "ASSIGNMENT, 8, 0",
-            "TEST, 2, 3",
-            "EXAM, 4, 5",
-            "EXAM, 7, 1",
-            "DIFFERENTIATED_CREDIT, 8, 4",
-            "CREDIT, 2, 2",
-            "CREDIT, 7, 1",
-            "PRACTICE_REPORT, 8, 2",
-            "FINAL_QUALIFICATION_WORK, 8, 1"
+        "ASSIGNMENT, 1, 2",
+        "ASSIGNMENT, 8, 0",
+        "TEST, 2, 3",
+        "EXAM, 4, 5",
+        "EXAM, 7, 1",
+        "DIFFERENTIATED_CREDIT, 8, 4",
+        "CREDIT, 2, 2",
+        "CREDIT, 7, 1",
+        "PRACTICE_REPORT, 8, 2",
+        "FINAL_QUALIFICATION_WORK, 8, 1"
     })
     void fitPlanCellsMatchTheTable(ControlType type, int semester, int expected) {
         assertEquals(expected, StudyPlan.createFitPlan().getPlannedCount(type, semester));
