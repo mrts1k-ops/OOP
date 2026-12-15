@@ -152,9 +152,9 @@ class GradeBookTest {
 
     @ParameterizedTest
     @CsvSource({
-            "1, EXAM, 1",
-            "2, EXAM, 2",
-            "1, TEST, 2"
+        "1, EXAM, 1",
+        "2, EXAM, 2",
+        "1, TEST, 2"
     })
     void secondAssessmentIsRetakeOnlyForTheSameControl(int semester, ControlType type,
                                                        int expectedFinalCount) {
@@ -265,17 +265,17 @@ class GradeBookTest {
 
     @ParameterizedTest
     @CsvSource({
-            "2, EXAM, SATISFACTORY, false",
-            "1, EXAM, SATISFACTORY, false",
-            "2, EXAM, UNSATISFACTORY, false",
-            "2, EXAM, EXCELLENT, true",
-            "2, DIFFERENTIATED_CREDIT, SATISFACTORY, true",
-            "1, DIFFERENTIATED_CREDIT, SATISFACTORY, true",
-            "2, DIFFERENTIATED_CREDIT, UNSATISFACTORY, false",
-            "2, CREDIT, PASS, true",
-            "2, CREDIT, NOT_PASSED, false",
-            "2, TEST, SATISFACTORY, true",
-            "3, EXAM, SATISFACTORY, true"
+        "2, EXAM, SATISFACTORY, false",
+        "1, EXAM, SATISFACTORY, false",
+        "2, EXAM, UNSATISFACTORY, false",
+        "2, EXAM, EXCELLENT, true",
+        "2, DIFFERENTIATED_CREDIT, SATISFACTORY, true",
+        "1, DIFFERENTIATED_CREDIT, SATISFACTORY, true",
+        "2, DIFFERENTIATED_CREDIT, UNSATISFACTORY, false",
+        "2, CREDIT, PASS, true",
+        "2, CREDIT, NOT_PASSED, false",
+        "2, TEST, SATISFACTORY, true",
+        "3, EXAM, SATISFACTORY, true"
     })
     void transferDependsOnOneMoreAssessment(int semester, ControlType type, Grade grade,
                                             boolean expected) {
@@ -341,14 +341,14 @@ class GradeBookTest {
 
     @ParameterizedTest
     @CsvSource({
-            "1, EXAM, EXCELLENT, true",
-            "1, EXAM, GOOD, false",
-            "1, DIFFERENTIATED_CREDIT, EXCELLENT, true",
-            "1, DIFFERENTIATED_CREDIT, GOOD, false",
-            "1, CREDIT, PASS, true",
-            "1, CREDIT, NOT_PASSED, false",
-            "1, TEST, GOOD, true",
-            "2, EXAM, GOOD, true"
+        "1, EXAM, EXCELLENT, true",
+        "1, EXAM, GOOD, false",
+        "1, DIFFERENTIATED_CREDIT, EXCELLENT, true",
+        "1, DIFFERENTIATED_CREDIT, GOOD, false",
+        "1, CREDIT, PASS, true",
+        "1, CREDIT, NOT_PASSED, false",
+        "1, TEST, GOOD, true",
+        "2, EXAM, GOOD, true"
     })
     void scholarshipDependsOnOneMoreAssessment(int semester, ControlType type, Grade grade,
                                                boolean expected) {
@@ -404,16 +404,16 @@ class GradeBookTest {
 
     @ParameterizedTest
     @CsvSource({
-            "EXAM, EXCELLENT, true",
-            "EXAM, GOOD, true",
-            "EXAM, SATISFACTORY, false",
-            "DIFFERENTIATED_CREDIT, SATISFACTORY, false",
-            "TEST, SATISFACTORY, true",
-            "ASSIGNMENT, GOOD, true",
-            "CREDIT, NOT_PASSED, true",
-            "PRACTICE_REPORT, SATISFACTORY, true",
-            "FINAL_QUALIFICATION_WORK, EXCELLENT, true",
-            "FINAL_QUALIFICATION_WORK, GOOD, false"
+        "EXAM, EXCELLENT, true",
+        "EXAM, GOOD, true",
+        "EXAM, SATISFACTORY, false",
+        "DIFFERENTIATED_CREDIT, SATISFACTORY, false",
+        "TEST, SATISFACTORY, true",
+        "ASSIGNMENT, GOOD, true",
+        "CREDIT, NOT_PASSED, true",
+        "PRACTICE_REPORT, SATISFACTORY, true",
+        "FINAL_QUALIFICATION_WORK, EXCELLENT, true",
+        "FINAL_QUALIFICATION_WORK, GOOD, false"
     })
     void redDiplomaWithOneAssessment(ControlType type, Grade grade, boolean expected) {
         GradeBook gradeBook = createGradeBook(8);
@@ -425,11 +425,11 @@ class GradeBookTest {
 
     @ParameterizedTest
     @CsvSource({
-            "0, true",
-            "13, true",
-            "14, true",
-            "15, false",
-            "20, false"
+        "0, true",
+        "13, true",
+        "14, true",
+        "15, false",
+        "20, false"
     })
     void numberOfGoodGradesDecidesRedDiploma(int goodCount, boolean expected) {
         GradeBook gradeBook = createGradeBook(8);
@@ -443,9 +443,9 @@ class GradeBookTest {
 
     @ParameterizedTest
     @CsvSource({
-            "45, 15, true",
-            "44, 16, false",
-            "60, 0, true"
+        "45, 15, true",
+        "44, 16, false",
+        "60, 0, true"
     })
     void moreGradesThanInPlanUseActualTotal(int excellentCount, int goodCount,
                                             boolean expected) {
