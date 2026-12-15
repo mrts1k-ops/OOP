@@ -5,6 +5,9 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
+import org.junit.jupiter.params.provider.ValueSource;
 
 
 class AssessmentTest {
@@ -26,11 +29,12 @@ class AssessmentTest {
                 () -> new Assessment(null, 1, ControlType.EXAM, Grade.GOOD));
     }
 
-    @Test
-    void invalidSemesterThrows() {
+    @ParameterizedTest
+    @ValueSource(ints = {0, -1})
+    void invalidSemesterThrows(int semester) {
         Course course = new Course("Программирование");
         assertThrows(IllegalArgumentException.class,
-                () -> new Assessment(course, 0, ControlType.EXAM, Grade.GOOD));
+                () -> new Assessment(course, semester, ControlType.EXAM, Grade.GOOD));
     }
 
     @Test
@@ -47,63 +51,36 @@ class AssessmentTest {
                 () -> new Assessment(course, 1, ControlType.EXAM, null));
     }
 
-
-    // Вид контроля и оценка должны подходить друг к другу
-
-    @Test
-    void examWithPassGradeThrows() {
-        Course course = new Course("Программирование");
+    @ParameterizedTest
+    @CsvSource({
+            "EXAM, PASS",
+            "EXAM, NOT_PASSED",
+            "DIFFERENTIATED_CREDIT, PASS",
+            "DIFFERENTIATED_CREDIT, NOT_PASSED",
+            "CREDIT, EXCELLENT",
+            "CREDIT, GOOD",
+            "CREDIT, SATISFACTORY",
+            "CREDIT, UNSATISFACTORY",
+            "PRACTICE_REPORT, PASS",
+            "FINAL_QUALIFICATION_WORK, PASS"
+    })
+    void incompatibleGradeThrows(ControlType type, Grade grade) {
+        Course course = new Course("Дисциплина");
         assertThrows(IllegalArgumentException.class,
-                () -> new Assessment(course, 1, ControlType.EXAM, Grade.PASS));
+                () -> new Assessment(course, 1, type, grade));
     }
 
-    @Test
-    void differentiatedCreditWithNotPassedThrows() {
-        Course course = new Course("Программирование");
-        assertThrows(IllegalArgumentException.class,
-                () -> new Assessment(course, 1, ControlType.DIFFERENTIATED_CREDIT,
-                        Grade.NOT_PASSED));
-    }
-
-    @Test
-    void creditWithNumericGradeThrows() {
-        Course course = new Course("Физкультура");
-        assertThrows(IllegalArgumentException.class,
-                () -> new Assessment(course, 1, ControlType.CREDIT, Grade.EXCELLENT));
-    }
-
-    @Test
-    void creditAcceptsPassAndNotPassed() {
-        Course course = new Course("Физкультура");
-
-        assertEquals(Grade.PASS,
-                new Assessment(course, 1, ControlType.CREDIT, Grade.PASS).getGrade());
-        assertEquals(Grade.NOT_PASSED,
-                new Assessment(course, 1, ControlType.CREDIT, Grade.NOT_PASSED).getGrade());
-    }
-
-    @Test
-    void testAcceptsNumericAndPassGrades() {
-        Course course = new Course("Программирование");
-
-        assertEquals(Grade.GOOD,
-                new Assessment(course, 1, ControlType.TEST, Grade.GOOD).getGrade());
-        assertEquals(Grade.PASS,
-                new Assessment(course, 1, ControlType.TEST, Grade.PASS).getGrade());
-    }
-
-    @Test
-    void practiceReportWithPassGradeThrows() {
-        Course course = new Course("Практика");
-        assertThrows(IllegalArgumentException.class,
-                () -> new Assessment(course, 7, ControlType.PRACTICE_REPORT, Grade.PASS));
-    }
-
-    @Test
-    void finalWorkWithPassGradeThrows() {
-        Course course = new Course("Квалификационная работа");
-        assertThrows(IllegalArgumentException.class,
-                () -> new Assessment(course, 8, ControlType.FINAL_QUALIFICATION_WORK,
-                        Grade.PASS));
+    @ParameterizedTest
+    @CsvSource({
+            "CREDIT, PASS",
+            "CREDIT, NOT_PASSED",
+            "TEST, GOOD",
+            "TEST, PASS",
+            "EXAM, EXCELLENT",
+            "FINAL_QUALIFICATION_WORK, GOOD"
+    })
+    void compatibleGradeIsAccepted(ControlType type, Grade grade) {
+        Course course = new Course("Дисциплина");
+        assertEquals(grade, new Assessment(course, 1, type, grade).getGrade());
     }
 }

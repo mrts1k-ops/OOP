@@ -5,25 +5,26 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
+import org.junit.jupiter.params.provider.ValueSource;
 
 
 class StudyPlanTest {
 
-
-    // Итоги из таблицы
-
-    @Test
-    void fitPlanTotalsMatchTheTable() {
-        StudyPlan plan = StudyPlan.createFitPlan();
-
-        assertEquals(15, plan.getTotalPlanned(ControlType.ASSIGNMENT));
-        assertEquals(13, plan.getTotalPlanned(ControlType.TEST));
-        assertEquals(2, plan.getTotalPlanned(ControlType.COLLOQUIUM));
-        assertEquals(19, plan.getTotalPlanned(ControlType.EXAM));
-        assertEquals(35, plan.getTotalPlanned(ControlType.DIFFERENTIATED_CREDIT));
-        assertEquals(7, plan.getTotalPlanned(ControlType.CREDIT));
-        assertEquals(3, plan.getTotalPlanned(ControlType.PRACTICE_REPORT));
-        assertEquals(1, plan.getTotalPlanned(ControlType.FINAL_QUALIFICATION_WORK));
+    @ParameterizedTest
+    @CsvSource({
+            "ASSIGNMENT, 15",
+            "TEST, 13",
+            "COLLOQUIUM, 2",
+            "EXAM, 19",
+            "DIFFERENTIATED_CREDIT, 35",
+            "CREDIT, 7",
+            "PRACTICE_REPORT, 3",
+            "FINAL_QUALIFICATION_WORK, 1"
+    })
+    void fitPlanTotalsMatchTheTable(ControlType type, int total) {
+        assertEquals(total, StudyPlan.createFitPlan().getTotalPlanned(type));
     }
 
     @Test
@@ -32,26 +33,23 @@ class StudyPlanTest {
     }
 
 
-    // Отдельные ячейки таблицы
-
-    @Test
-    void fitPlanCellsMatchTheTable() {
-        StudyPlan plan = StudyPlan.createFitPlan();
-
-        assertEquals(2, plan.getPlannedCount(ControlType.ASSIGNMENT, 1));
-        assertEquals(0, plan.getPlannedCount(ControlType.ASSIGNMENT, 8));
-        assertEquals(3, plan.getPlannedCount(ControlType.TEST, 2));
-        assertEquals(5, plan.getPlannedCount(ControlType.EXAM, 4));
-        assertEquals(1, plan.getPlannedCount(ControlType.EXAM, 7));
-        assertEquals(4, plan.getPlannedCount(ControlType.DIFFERENTIATED_CREDIT, 8));
-        assertEquals(2, plan.getPlannedCount(ControlType.CREDIT, 2));
-        assertEquals(1, plan.getPlannedCount(ControlType.CREDIT, 7));
-        assertEquals(2, plan.getPlannedCount(ControlType.PRACTICE_REPORT, 8));
-        assertEquals(1, plan.getPlannedCount(ControlType.FINAL_QUALIFICATION_WORK, 8));
+    @ParameterizedTest
+    @CsvSource({
+            "ASSIGNMENT, 1, 2",
+            "ASSIGNMENT, 8, 0",
+            "TEST, 2, 3",
+            "EXAM, 4, 5",
+            "EXAM, 7, 1",
+            "DIFFERENTIATED_CREDIT, 8, 4",
+            "CREDIT, 2, 2",
+            "CREDIT, 7, 1",
+            "PRACTICE_REPORT, 8, 2",
+            "FINAL_QUALIFICATION_WORK, 8, 1"
+    })
+    void fitPlanCellsMatchTheTable(ControlType type, int semester, int expected) {
+        assertEquals(expected, StudyPlan.createFitPlan().getPlannedCount(type, semester));
     }
 
-
-    // Свой план
 
     @Test
     void newPlanIsEmpty() {
@@ -81,33 +79,30 @@ class StudyPlanTest {
     }
 
 
-    // Ошибки
-
-    @Test
-    void invalidTotalSemestersThrows() {
-        assertThrows(IllegalArgumentException.class, () -> new StudyPlan(0));
-        assertThrows(IllegalArgumentException.class, () -> new StudyPlan(-1));
+    @ParameterizedTest
+    @ValueSource(ints = {0, -1})
+    void invalidTotalSemestersThrows(int totalSemesters) {
+        assertThrows(IllegalArgumentException.class, () -> new StudyPlan(totalSemesters));
     }
 
-    @Test
-    void invalidSemesterThrows() {
+
+    @ParameterizedTest
+    @ValueSource(ints = {0, 5})
+    void invalidSemesterThrows(int semester) {
         StudyPlan plan = new StudyPlan(4);
 
         assertThrows(IllegalArgumentException.class,
-                () -> plan.setPlannedCount(ControlType.EXAM, 0, 1));
+                () -> plan.setPlannedCount(ControlType.EXAM, semester, 1));
         assertThrows(IllegalArgumentException.class,
-                () -> plan.setPlannedCount(ControlType.EXAM, 5, 1));
-        assertThrows(IllegalArgumentException.class,
-                () -> plan.getPlannedCount(ControlType.EXAM, 0));
-        assertThrows(IllegalArgumentException.class,
-                () -> plan.getPlannedCount(ControlType.EXAM, 5));
+                () -> plan.getPlannedCount(ControlType.EXAM, semester));
     }
 
-    @Test
-    void negativeCountThrows() {
+    @ParameterizedTest
+    @ValueSource(ints = {-1, -10})
+    void negativeCountThrows(int count) {
         StudyPlan plan = new StudyPlan(4);
         assertThrows(IllegalArgumentException.class,
-                () -> plan.setPlannedCount(ControlType.EXAM, 1, -1));
+                () -> plan.setPlannedCount(ControlType.EXAM, 1, count));
     }
 
     @Test

@@ -7,12 +7,14 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
+import org.junit.jupiter.params.provider.NullAndEmptySource;
 
 
 class StudentTest {
 
 
-    // Добавляет одну оценку в книжку
     private void add(GradeBook gradeBook, String courseName, int semester,
                      ControlType controlType, Grade grade) {
         gradeBook.addAssessment(new Assessment(new Course(courseName), semester,
@@ -20,28 +22,25 @@ class StudentTest {
     }
 
 
-    // Книжка студента третьего семестра (обе прошедшие сессии на хорошо).
-    private GradeBook createGoodGradeBook() {
+    private GradeBook createGradeBookForTransfer(Grade secondSessionGrade) {
         GradeBook gradeBook = new GradeBook(3, StudyPlan.createFitPlan());
         add(gradeBook, "Программирование", 1, ControlType.EXAM, Grade.GOOD);
-        add(gradeBook, "Программирование", 2, ControlType.EXAM, Grade.GOOD);
+        add(gradeBook, "Программирование", 2, ControlType.EXAM, secondSessionGrade);
         return gradeBook;
     }
 
 
-    // Книжка студента второго семестра (единственная сессия на отлично)/
-    private GradeBook createExcellentGradeBook() {
+    private GradeBook createGradeBookWithOneSession(Grade grade) {
         GradeBook gradeBook = new GradeBook(2, StudyPlan.createFitPlan());
-        add(gradeBook, "Программирование", 1, ControlType.EXAM, Grade.EXCELLENT);
+        add(gradeBook, "Программирование", 1, ControlType.EXAM, grade);
         return gradeBook;
     }
 
 
-    // Создание студента
 
     @Test
     void createsStudent() {
-        GradeBook gradeBook = createGoodGradeBook();
+        GradeBook gradeBook = createGradeBookForTransfer(Grade.GOOD);
         Student student = new Student("Иван Иванов", true, gradeBook);
 
         assertEquals("Иван Иванов", student.getName());
@@ -49,16 +48,12 @@ class StudentTest {
         assertEquals(gradeBook, student.getGradeBook());
     }
 
-    @Test
-    void nullNameThrows() {
-        GradeBook gradeBook = createGoodGradeBook();
-        assertThrows(IllegalArgumentException.class, () -> new Student(null, true, gradeBook));
-    }
 
-    @Test
-    void emptyNameThrows() {
-        GradeBook gradeBook = createGoodGradeBook();
-        assertThrows(IllegalArgumentException.class, () -> new Student("", true, gradeBook));
+    @ParameterizedTest
+    @NullAndEmptySource
+    void invalidNameThrows(String name) {
+        GradeBook gradeBook = createGradeBookForTransfer(Grade.GOOD);
+        assertThrows(IllegalArgumentException.class, () -> new Student(name, true, gradeBook));
     }
 
     @Test
@@ -69,84 +64,63 @@ class StudentTest {
 
     @Test
     void changesEducationForm() {
-        Student student = new Student("Иван Иванов", true, createGoodGradeBook());
+        Student student = new Student("Иван Иванов", true, createGradeBookForTransfer(Grade.GOOD));
         student.setPaidEducation(false);
 
         assertFalse(student.isPaidEducation());
     }
 
 
-    // Перевод на бюджет
+    @ParameterizedTest
+    @CsvSource({
+            "true, GOOD, true",
+            "true, EXCELLENT, true",
+            "true, SATISFACTORY, false",
+            "false, GOOD, false",
+            "false, SATISFACTORY, false"
+    })
+    void transferToBudget(boolean paid, Grade secondSessionGrade, boolean expected) {
+        Student student = new Student("Иван Иванов", paid,
+                createGradeBookForTransfer(secondSessionGrade));
 
-    @Test
-    void paidStudentWithGoodGradesCanTransferToBudget() {
-        Student student = new Student("Иван Иванов", true, createGoodGradeBook());
-        assertTrue(student.canTransferToBudget());
-    }
-
-    @Test
-    void budgetStudentCannotTransferToBudget() {
-        Student student = new Student("Иван Иванов", false, createGoodGradeBook());
-        assertFalse(student.canTransferToBudget());
-    }
-
-    @Test
-    void paidStudentWithSatisfactoryExamCannotTransfer() {
-        GradeBook gradeBook = createGoodGradeBook();
-        add(gradeBook, "Математика", 2, ControlType.EXAM, Grade.SATISFACTORY);
-        Student student = new Student("Иван Иванов", true, gradeBook);
-
-        assertFalse(student.canTransferToBudget());
+        assertEquals(expected, student.canTransferToBudget());
     }
 
     @Test
     void educationFormChangeAffectsTransfer() {
-        Student student = new Student("Иван Иванов", true, createGoodGradeBook());
+        Student student = new Student("Иван Иванов", true, createGradeBookForTransfer(Grade.GOOD));
         assertTrue(student.canTransferToBudget());
 
-        student.setPaidEducation(false); // Уже на бюджете - переводить некуда
+        student.setPaidEducation(false);
         assertFalse(student.canTransferToBudget());
     }
 
 
-    // Повышенная стипендия
+    @ParameterizedTest
+    @CsvSource({
+            "false, EXCELLENT, true",
+            "true, EXCELLENT, false",
+            "false, GOOD, false",
+            "true, GOOD, false"
+    })
+    void increasedScholarship(boolean paid, Grade grade, boolean expected) {
+        Student student = new Student("Мария Петрова", paid,
+                createGradeBookWithOneSession(grade));
 
-    @Test
-    void budgetStudentWithExcellentSessionCanGetScholarship() {
-        Student student = new Student("Мария Петрова", false, createExcellentGradeBook());
-        assertTrue(student.canGetIncreasedScholarship());
-    }
-
-    @Test
-    void paidStudentCannotGetScholarship() {
-        Student student = new Student("Мария Петрова", true, createExcellentGradeBook());
-        assertFalse(student.canGetIncreasedScholarship());
-    }
-
-    @Test
-    void budgetStudentWithGoodSessionCannotGetScholarship() {
-        Student student = new Student("Мария Петрова", false, createGoodGradeBook());
-        assertFalse(student.canGetIncreasedScholarship());
+        assertEquals(expected, student.canGetIncreasedScholarship());
     }
 
 
-    // Красный диплом не зависит от формы обучения
+    @ParameterizedTest
+    @CsvSource({
+            "true, EXCELLENT, true",
+            "false, EXCELLENT, true",
+            "true, SATISFACTORY, false",
+            "false, SATISFACTORY, false"
+    })
+    void redDiploma(boolean paid, Grade grade, boolean expected) {
+        Student student = new Student("Иван Иванов", paid, createGradeBookWithOneSession(grade));
 
-    @Test
-    void redDiplomaPossibleForPaidAndBudgetStudents() {
-        Student paid = new Student("Иван Иванов", true, createExcellentGradeBook());
-        Student budget = new Student("Мария Петрова", false, createExcellentGradeBook());
-
-        assertTrue(paid.canGetRedDiploma());
-        assertTrue(budget.canGetRedDiploma());
-    }
-
-    @Test
-    void redDiplomaImpossibleWithSatisfactoryExam() {
-        GradeBook gradeBook = createGoodGradeBook();
-        add(gradeBook, "Математика", 1, ControlType.EXAM, Grade.SATISFACTORY);
-        Student student = new Student("Иван Иванов", true, gradeBook);
-
-        assertFalse(student.canGetRedDiploma());
+        assertEquals(expected, student.canGetRedDiploma());
     }
 }

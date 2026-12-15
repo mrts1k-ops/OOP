@@ -6,6 +6,9 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.NullAndEmptySource;
+
 
 
 class CourseTest {
@@ -15,14 +18,11 @@ class CourseTest {
         assertEquals("Программирование", new Course("Программирование").getName());
     }
 
-    @Test
-    void nullNameThrows() {
-        assertThrows(IllegalArgumentException.class, () -> new Course(null));
-    }
 
-    @Test
-    void emptyNameThrows() {
-        assertThrows(IllegalArgumentException.class, () -> new Course(""));
+    @ParameterizedTest
+    @NullAndEmptySource
+    void invalidNameThrows(String name) {
+        assertThrows(IllegalArgumentException.class, () -> new Course(name));
     }
 
     @Test
