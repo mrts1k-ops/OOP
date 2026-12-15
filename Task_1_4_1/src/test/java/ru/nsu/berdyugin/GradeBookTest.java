@@ -183,11 +183,11 @@ class GradeBookTest {
 
     @ParameterizedTest
     @CsvSource({
-            "EXCELLENT GOOD GOOD, 4.3333",
-            "EXCELLENT UNSATISFACTORY, 3.5",
-            "EXCELLENT PASS NOT_PASSED, 5.0",
-            "SATISFACTORY, 3.0",
-            "PASS, 0.0"
+        "EXCELLENT GOOD GOOD, 4.3333",
+        "EXCELLENT UNSATISFACTORY, 3.5",
+        "EXCELLENT PASS NOT_PASSED, 5.0",
+        "SATISFACTORY, 3.0",
+        "PASS, 0.0"
     })
     void calculatesAverageGrade(String grades, double expected) {
         GradeBook gradeBook = createGradeBook(2);
