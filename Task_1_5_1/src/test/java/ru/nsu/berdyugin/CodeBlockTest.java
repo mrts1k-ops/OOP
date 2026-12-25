@@ -44,10 +44,10 @@ class CodeBlockTest {
 
     @ParameterizedTest
     @CsvSource({
-            "`, ```",
-            "``, ```",
-            "```, ````",
-            "````, `````"
+        "`, ```",
+        "``, ```",
+        "```, ````",
+        "````, `````"
     })
     void fenceIsLongerThanBackticksInCode(String code, String fence) {
         CodeBlock block = new CodeBlock.Builder().withCode(code).build();

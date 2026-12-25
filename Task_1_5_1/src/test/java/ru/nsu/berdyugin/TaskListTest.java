@@ -14,8 +14,8 @@ class TaskListTest {
 
     @ParameterizedTest
     @CsvSource({
-            "купить хлеб, true, - [x] купить хлеб",
-            "купить хлеб, false, - [ ] купить хлеб"
+        "купить хлеб, true, - [x] купить хлеб",
+        "купить хлеб, false, - [ ] купить хлеб"
     })
     void singleTask(String text, boolean done, String expected) {
         TaskList list = new TaskList.Builder().addTask(text, done).build();

@@ -15,8 +15,8 @@ class LinkTest {
 
     @ParameterizedTest
     @CsvSource({
-            "текст, https://a.ru, [текст](https://a.ru)",
-            "NSU, https://www.nsu.ru/page?x=1, [NSU](https://www.nsu.ru/page?x=1)"
+        "текст, https://a.ru, [текст](https://a.ru)",
+        "NSU, https://www.nsu.ru/page?x=1, [NSU](https://www.nsu.ru/page?x=1)"
     })
     void linkWithoutTitle(String text, String url, String expected) {
         assertEquals(expected, new Link(text, url).serialize());

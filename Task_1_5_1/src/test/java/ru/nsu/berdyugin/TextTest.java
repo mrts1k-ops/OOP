@@ -34,9 +34,9 @@ class TextTest {
 
     @ParameterizedTest
     @CsvSource({
-            "8, **8**",
-            "Привет, **Привет**",
-            "два слова, **два слова**"
+        "8, **8**",
+        "Привет, **Привет**",
+        "два слова, **два слова**"
     })
     void boldText(String text, String expected) {
         assertEquals(expected, new Text.Bold(text).serialize());
@@ -49,8 +49,8 @@ class TextTest {
 
     @ParameterizedTest
     @CsvSource({
-            "x, *x*",
-            "курсив, *курсив*"
+        "x, *x*",
+        "курсив, *курсив*"
     })
     void italicText(String text, String expected) {
         assertEquals(expected, new Text.Italic(text).serialize());
@@ -58,8 +58,8 @@ class TextTest {
 
     @ParameterizedTest
     @CsvSource({
-            "x, ~~x~~",
-            "зачёркнутый, ~~зачёркнутый~~"
+        "x, ~~x~~",
+        "зачёркнутый, ~~зачёркнутый~~"
     })
     void strikethroughText(String text, String expected) {
         assertEquals(expected, new Text.Strikethrough(text).serialize());
@@ -67,8 +67,8 @@ class TextTest {
 
     @ParameterizedTest
     @CsvSource({
-            "x, `x`",
-            "int a, `int a`"
+        "x, `x`",
+        "int a, `int a`"
     })
     void inlineCode(String text, String expected) {
         assertEquals(expected, new Text.Code(text).serialize());

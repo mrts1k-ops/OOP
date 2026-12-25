@@ -15,8 +15,8 @@ class ImageTest {
 
     @ParameterizedTest
     @CsvSource({
-            "Логотип, https://a.ru/logo.png, ![Логотип](https://a.ru/logo.png)",
-            "x, p.png, ![x](p.png)"
+        "Логотип, https://a.ru/logo.png, ![Логотип](https://a.ru/logo.png)",
+        "x, p.png, ![x](p.png)"
     })
     void imageWithoutTitle(String description, String url, String expected) {
         assertEquals(expected, new Image(description, url).serialize());
